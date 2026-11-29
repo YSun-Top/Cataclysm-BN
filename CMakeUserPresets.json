@@ -1,0 +1,105 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "ucrt64-tiles-sounds",
+      "displayName": "Windows UCRT64 Tiles Sounds (MSYS2 GCC)",
+      "description": "MSYS2 UCRT64 + GCC：TILES+SOUND+TESTS，exe 输出到源码根目录（能直接找到 data/），存档与配置留在根目录；使用 data/shaders 预编译 shader，不构建 shadercross。",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cmakeExecutable": "C:/msys64/ucrt64/bin/cmake.exe",
+      "environment": {
+        "MSYSTEM": "UCRT64",
+        "MSYSTEM_PREFIX": "C:/msys64/ucrt64",
+        "PATH": "$penv{PATH};C:/msys64/ucrt64/bin;C:/msys64/usr/bin"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "C:/msys64/ucrt64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:msys64/ucrt64/bin/g++.exe",
+        "CMAKE_RC_COMPILER": "C:/msys64/ucrt64/bin/windres.exe",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_INSTALL_MESSAGE": "NEVER",
+        "DYNAMIC_LINKING": "True",
+        "CURSES": "False",
+        "TILES": "True",
+        "SOUND": "True",
+        "TESTS": "True",
+        "BACKTRACE": "True",
+        "LIBBACKTRACE": "False",
+        "USE_HOME_DIR": "False",
+        "USE_XDG_DIR": "False",
+        "USE_PREFIX_DATA_DIR": "False",
+        "LANGUAGES": "zh_CN;zh_TW",
+        "GETTEXT_MSGFMT_BINARY": "C:/msys64/usr/bin/msgfmt.exe",
+        "BUILD_SHADERCROSS": "False",
+        "JSON_FORMAT": "ON",
+        "LUA_DOCS_ON_BUILD": "OFF"
+      }
+    },
+    {
+      "name": "ucrt64-tiles-sounds-debug",
+      "inherits": "ucrt64-tiles-sounds",
+      "displayName": "Windows UCRT64 Tiles Sounds Debug (MSYS2 GCC)",
+      "description": "同上，但用 Debug（-Og -g2），不做 debug 信息拆分，启动/编译更快的调试构建。",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "ucrt64-clang-tiles-sounds",
+      "inherits": "ucrt64-tiles-sounds",
+      "displayName": "Windows UCRT64 Tiles Sounds (MSYS2 Clang)",
+      "description": "与 ucrt64-tiles-sounds 完全相同，只把前端换成 MSYS2 ucrt64 的 clang（项目官方支持的编译器）。构建目录独立，不影响已有的 GCC 构建目录。",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "C:/msys64/ucrt64/bin/clang.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/ucrt64/bin/clang++.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "ucrt64-tiles-sounds",
+      "displayName": "UCRT64 - Build(游戏+测试+json_formatter)",
+      "configurePreset": "ucrt64-tiles-sounds",
+      "targets": ["cataclysm-bn-tiles", "cata_test-tiles", "json_formatter"]
+    },
+    {
+      "name": "ucrt64-tiles-sounds-game",
+      "displayName": "UCRT64 - Build(仅游戏)",
+      "configurePreset": "ucrt64-tiles-sounds",
+      "targets": ["cataclysm-bn-tiles"]
+    },
+    {
+      "name": "ucrt64-tiles-sounds-debug",
+      "displayName": "UCRT64 Debug - Build(游戏+测试)",
+      "configurePreset": "ucrt64-tiles-sounds-debug",
+      "targets": ["cataclysm-bn-tiles", "cata_test-tiles"]
+    },
+    {
+      "name": "ucrt64-clang-tiles-sounds",
+      "displayName": "UCRT64 Clang - Build(游戏+测试)",
+      "configurePreset": "ucrt64-clang-tiles-sounds",
+      "targets": ["cataclysm-bn-tiles", "cata_test-tiles"]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "ucrt64-tiles-sounds",
+      "displayName": "UCRT64 - Test",
+      "configurePreset": "ucrt64-tiles-sounds",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
